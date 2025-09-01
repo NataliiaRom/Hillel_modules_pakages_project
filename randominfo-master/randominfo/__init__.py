@@ -367,17 +367,18 @@ def get_address():
     full_addr = []
     addrParam = ["street", "landmark", "area", "city", "state", "country", "pincode"]
     for i in range(4, 10):
-        addrFile = csv.reader(open(full_path("data.csv"), "r"))
-        allAddrs = []
-        for addr in addrFile:
-            try:
-                if addr[i] != "":
-                    allAddrs.append(addr[i])
-            except Exception:
-                pass
-        full_addr.append(choice(allAddrs))
-    full_addr = dict(zip(addrParam, full_addr))
-    return full_addr
+        with (open(full_path("data.csv"), "r")) as data_csv:
+            addrFile = csv.reader(data_csv)
+            allAddrs = []
+            for addr in addrFile:
+                try:
+                    if addr[i] != "":
+                        allAddrs.append(addr[i])
+                except Exception:
+                    pass
+            full_addr.append(choice(allAddrs))
+        full_addr = dict(zip(addrParam, full_addr))
+        return full_addr
 
 
 def get_hobbies():
